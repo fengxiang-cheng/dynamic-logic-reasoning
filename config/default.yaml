@@ -1,0 +1,34 @@
+algorithm: tripartite
+implementation_version: tripartite-2026-10-21-v4
+temperature: 0
+seed: 20261005
+concurrency: 2
+sample_concurrency: 2
+parse_attempts: 2
+max_retries: 2
+retry_base_seconds: 2
+request_timeout_seconds: 300
+retry_truncated_responses: false
+memory_accuracy:
+  sat_truncation_retry_max_tokens: 10240
+engine:
+  max_llm_calls: 2
+  max_seconds: 300
+  max_steps: 100000
+  verifier_max_seconds: 30
+  verifier_max_steps: 100000
+models:
+  gpt_oss_120b:
+    model: openai/gpt-oss-120b
+    provider: Cerebras
+    reasoning_effort: medium
+    reasoning_effort_parse: medium
+    max_tokens_parse: 16384
+    max_tokens_search: 8192
+  deepseek_v4_flash:
+    model: deepseek/deepseek-v4-flash
+    provider: GMICloud
+    reasoning_effort: high
+    reasoning_effort_parse: high
+    max_tokens_parse: 32768
+    max_tokens_search: 16384
